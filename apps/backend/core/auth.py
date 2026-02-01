@@ -37,15 +37,16 @@ else:
 # Auto Claude is designed to use Claude Code OAuth tokens only.
 # This prevents silent billing to user's API credits when OAuth fails.
 AUTH_TOKEN_ENV_VARS = [
+    "ANTHROPIC_API_KEY",        # ADDED: Support for standard API keys (Proxy/Self-hosted)
     "CLAUDE_CODE_OAUTH_TOKEN",  # OAuth token from Claude Code CLI
-    "ANTHROPIC_AUTH_TOKEN",  # CCR/proxy token (for enterprise setups)
+    "ANTHROPIC_AUTH_TOKEN",     # CCR/proxy token (for enterprise setups)
 ]
 
 # Environment variables to pass through to SDK subprocess
-# NOTE: ANTHROPIC_API_KEY is intentionally excluded to prevent silent API billing
 SDK_ENV_VARS = [
     # API endpoint configuration
     "ANTHROPIC_BASE_URL",
+    "ANTHROPIC_API_KEY",        # ADDED: Pass API Key to SDK
     "ANTHROPIC_AUTH_TOKEN",
     # Model overrides (from API Profile custom model mappings)
     "ANTHROPIC_MODEL",
